@@ -38,6 +38,7 @@ def migrate(env, version):
             ("helpdesk.tag", "helpdesk.ticket.tag"),
             ("helpdesk.stage", "helpdesk.ticket.stage"),
             ("helpdesk.team", "helpdesk.ticket.team"),
+            ("helpdesk.ticket.type", "helpdesk.ticket.category"),
         ],
     )
     openupgrade.rename_tables(
@@ -50,6 +51,7 @@ def migrate(env, version):
                 "helpdesk_tag_helpdesk_ticket_rel",
                 "helpdesk_ticket_helpdesk_ticket_tag_rel",
             ),
+            ("helpdesk_ticket_type", "helpdesk_ticket_category"),
             ("helpdesk_team_res_users_rel", "helpdesk_ticket_team_res_users_rel"),
         ],
     )
@@ -84,8 +86,10 @@ def migrate(env, version):
                 "ticket_count",
                 "helpdesk_ticket_count",
             ),
+            ("helpdesk.ticket", "helpdesk_ticket", "ticket_type_id", "category_id"),
         ],
     )
     openupgrade.logged_query(
-        env.cr, "UPDATE helpdesk_ticket SET description = '/' WHERE description is null"
+        env.cr,
+        "UPDATE helpdesk_ticket SET description = '/' WHERE description in (NULL, '')",
     )
