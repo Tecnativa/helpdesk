@@ -10,7 +10,7 @@ class HelpdeskTicket(models.Model):
     _order = "priority desc, sequence, number desc, id desc"
     _mail_post_access = "read"
     _inherit = [
-        "mail.thread.cc",
+        # "mail.thread.cc",
         "mail.activity.mixin",
         "portal.mixin",
         "mail.tracking.duration.mixin",
